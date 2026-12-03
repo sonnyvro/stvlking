@@ -35,7 +35,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 
 <script>
 (function() {
@@ -1336,6 +1336,209 @@ body {
 
   .youtube-player {
     padding: 0.75rem;
+  }
+}
+
+:root {
+  --void: #030305;
+  --mist: #0b0a0e;
+  --bone: #eee9e4;
+  --ash: #aaa1a5;
+  --dust: #746b73;
+  --hair: rgba(238, 233, 228, 0.13);
+  --font-ui: 'Space Grotesk', 'Manrope', system-ui, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, monospace;
+  --accent: #c6a5b2;
+  --glow-text: none;
+  --glow-box: none;
+}
+
+html {
+  background: var(--void);
+  scrollbar-color: #38323a transparent;
+}
+
+body {
+  color: var(--bone);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(62, 39, 54, 0.18), transparent 44%),
+    linear-gradient(180deg, #070609 0%, #030305 54%, #060507 100%);
+  background-attachment: fixed;
+}
+
+.stage {
+  padding: 0 clamp(1rem, 4vw, 3rem);
+}
+
+.column {
+  max-width: 1040px;
+  padding: 5.25rem 0 3rem;
+}
+
+.tabs {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(1.25rem, 4vw, 2.5rem);
+  min-height: 3.75rem;
+  padding: 0.45rem clamp(1rem, 3vw, 2rem);
+  border-bottom: 1px solid rgba(238, 233, 228, 0.1);
+  background: rgba(5, 4, 7, 0.88);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.wordmark {
+  padding: 0;
+  color: var(--bone);
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.tab-group {
+  gap: 0.35rem;
+}
+
+.tab {
+  padding: 0.55rem 0.7rem;
+  color: var(--dust);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+.tab:hover,
+.tab.active {
+  color: var(--bone);
+}
+
+.tab-underline {
+  height: 2px;
+  background: var(--accent);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-style: italic;
+  letter-spacing: -0.055em;
+}
+
+.dot {
+  color: var(--accent);
+}
+
+.handle,
+.status-line,
+.game-line,
+.track-label,
+.npf-kicker,
+.stat-label,
+.release-year,
+.archive-entry-meta,
+.youtube-player-kicker,
+.qol-clock {
+  font-family: var(--font-mono);
+}
+
+.handle {
+  color: var(--ash);
+  font-size: 0.66rem;
+}
+
+.lyrics-shell {
+  border-color: rgba(238, 233, 228, 0.14);
+  background: linear-gradient(145deg, #100e12 0%, #080709 76%);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.48);
+}
+
+.music-title {
+  color: var(--bone);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.music-subtitle,
+.archive-intro {
+  color: var(--ash);
+}
+
+.release-art-wrap,
+.youtube-thumb-wrap {
+  background: #08070a;
+}
+
+@media (min-width: 900px) {
+  .stage {
+    padding-left: clamp(9.5rem, 15vw, 13rem);
+  }
+
+  .column {
+    padding-top: 1.5rem;
+  }
+
+  .tabs {
+    inset: 50% auto auto clamp(1.25rem, 3vw, 3rem);
+    transform: translateY(-50%);
+    width: clamp(6.5rem, 8vw, 8rem);
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 1.5rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .wordmark {
+    width: 100%;
+    padding: 0 0 0.8rem;
+    border-bottom: 1px solid var(--hair);
+  }
+
+  .tab-group {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .tab {
+    position: relative;
+    width: 100%;
+    padding: 0.75rem 0.8rem;
+    text-align: left;
+  }
+
+  .tab::before {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 2px;
+    height: 0;
+    background: var(--accent);
+    content: '';
+    transform: translateY(-50%);
+    transition: height 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .tab:hover::before,
+  .tab.active::before {
+    height: 55%;
+    box-shadow: 0 0 12px rgba(198, 165, 178, 0.45);
+  }
+
+  .tab-underline {
+    display: none;
   }
 }
 </style>
