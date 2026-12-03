@@ -1,5 +1,5 @@
-// src/shared.js
-// Shared constants and helpers used across the app.
+
+
 
 export const FIREBASE_DB_URL = 'https://site-ccfcd-default-rtdb.firebaseio.com';
 export const CONTACT_WEBHOOK_URL = 'https://contact-form-proxy.sonnyvromusic.workers.dev';

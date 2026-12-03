@@ -1,8 +1,8 @@
-// src/cart.js
-// Beat cart: list, drawer, cart pill, add buttons, Discord webhook submit.
 
-import { CART_KEY, BEAT_INQUIRY_WEBHOOK_URL, escapeHtml, showToast } from './shared.js';
-import { TRACK_LOOKUP } from './catalog.js';
+
+
+import { CART_KEY, BEAT_INQUIRY_WEBHOOK_URL, escapeHtml, showToast } from './shared.ts';
+import { TRACK_LOOKUP } from './catalog.ts';
 
 function getCart() {
     try {

@@ -1,8 +1,8 @@
-// src/audio.js
-// Shared Web Audio pipeline.
-// Every track's audio element routes through here so we can apply
-// EQ filters and master gain. Attach is idempotent: each <audio>
-// element can be attached only once (Web Audio rule).
+
+
+
+
+
 
 let audioCtx = null;
 let masterGain = null;
@@ -21,8 +21,7 @@ export function ensureAudioGraph() {
 
     audioCtx = new Ctx();
 
-    // Filter chain (all flat for now):
-    //   source -> low -> mid -> high -> gain -> destination
+
     eqLow = audioCtx.createBiquadFilter();
     eqLow.type = 'lowshelf';
     eqLow.frequency.value = 200;
@@ -39,8 +38,7 @@ export function ensureAudioGraph() {
     eqHigh.frequency.value = 4000;
     eqHigh.gain.value = 0;
 
-       // Analyser sits between eqHigh and masterGain as a passthrough.
-    // It doesn't alter audio; we only read frequency data from it.
+
     analyser = audioCtx.createAnalyser();
     analyser.fftSize = 512;
     analyser.smoothingTimeConstant = 0.25;
@@ -58,8 +56,7 @@ export function ensureAudioGraph() {
     return audioCtx;
 }
 
-// Attach an <audio> element to the pipeline. Safe to call many times;
-// only does real work on the first call per element.
+
 export function attachAudio(audioEl) {
     const ctx = ensureAudioGraph();
     if (!ctx) return false;
@@ -69,7 +66,7 @@ export function attachAudio(audioEl) {
     try {
         source = ctx.createMediaElementSource(audioEl);
     } catch (_) {
-        // Element already has a source somewhere; bail.
+
         return false;
     }
     source.connect(eqLow);
@@ -102,8 +99,8 @@ export function getEqBand(band) {
 export function isGraphReady() {
     return !!audioCtx;
 }
-// Read bass energy from the shared analyser as a 0–1 value.
-// Returns 0 if the graph isn't ready yet (before first user play).
+
+
 export function getBassLevel() {
     if (!analyser || !freqData || !audioCtx) return 0;
     analyser.getByteFrequencyData(freqData);

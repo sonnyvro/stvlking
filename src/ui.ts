@@ -1,8 +1,8 @@
-// src/ui.js
-// Page-wide UI effects: rain, cursor spotlight, magnetic buttons,
-// entrance animations, scroll progress, clock, audio-reactive flash.
 
-import { prefersReducedMotion } from './shared.js';
+
+
+
+import { prefersReducedMotion } from './shared.ts';
 
 export function generateRain() {
     if (prefersReducedMotion) return;
@@ -98,9 +98,8 @@ export function initEntrance() {
     const rain = document.getElementById('rain-layer');
     const cards = document.querySelectorAll('.hero-inner > .card, .hero-inner > .top-row');
 
-    // Reduced motion: skip the animation, but STILL reveal the content.
-    // Without this, the card stays at opacity:0 forever for users with
-    // prefers-reduced-motion enabled in their OS/browser settings.
+
+
     if (prefersReducedMotion) {
         if (glow) glow.classList.add('entrance-show');
         if (rain) rain.classList.add('entrance-show');

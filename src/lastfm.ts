@@ -1,7 +1,7 @@
-// src/lastfm.js
-// Last.fm "On Repeat" panel: top artists, top songs, top genre.
 
-import { LASTFM_API_KEY, LASTFM_USERNAME, LASTFM_BASE, escapeHtml } from './shared.js';
+
+
+import { LASTFM_API_KEY, LASTFM_USERNAME, LASTFM_BASE, escapeHtml } from './shared.ts';
 
 function lastfmUrl(params) {
     const qs = new URLSearchParams({

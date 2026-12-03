@@ -28,7 +28,7 @@
             overflow-x: hidden;
         }
 
-        /* Subtle red ambient glow in background */
+        
         body::before {
             content: '';
             position: fixed;
@@ -107,7 +107,7 @@
             color: var(--text);
         }
 
-        /* --- NOW PLAYING --- */
+        
         .now-playing {
             background: var(--surface-2);
             border: 1px solid var(--border);
@@ -211,7 +211,7 @@
             text-shadow: 0 0 8px var(--accent-dim);
         }
 
-        /* --- LYRICS --- */
+        
         .lyrics-container {
             margin-top: 16px;
             max-height: 220px;
@@ -281,7 +281,7 @@
             }
         }
 
-        /* --- TRACKS --- */
+        
         .tracks {
             display: flex;
             flex-direction: column;
@@ -333,7 +333,7 @@
             filter: invert(0.92) hue-rotate(180deg) saturate(1.5);
         }
 
-        /* --- LINKS --- */
+        
         .links {
             display: flex;
             flex-direction: column;
@@ -378,7 +378,7 @@
             text-shadow: 0 0 8px var(--accent-dim);
         }
 
-        /* --- RESPONSIVE --- */
+        
         @media (max-width: 600px) {
             body { padding: 30px 16px; }
             .container { padding: 32px 24px; border-radius: 12px; }

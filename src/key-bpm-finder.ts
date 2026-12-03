@@ -1,12 +1,11 @@
-// ─────────────────────────────────────────────────────────────
-// Key & BPM Finder — pleco-xa edition
-// BPM detection: pleco-xa (pure ESM, zero dependencies)
-// Key detection: Krumhansl-Schmuckler (pure JS)
-// ─────────────────────────────────────────────────────────────
+
+
+
+
+
 
 import { beat_track } from 'pleco-xa';
 
-// 1. FFT (radix-2, in-place) — kept for key detection
 function fft(re, im) {
   const n = re.length;
   for (let i = 1, j = 0; i < n; i++) {
@@ -37,7 +36,6 @@ function fft(re, im) {
   }
 }
 
-// 2. Downmix to mono
 function downmixToMono(audioBuffer) {
   const ch = audioBuffer.numberOfChannels;
   const len = audioBuffer.length;
@@ -50,7 +48,6 @@ function downmixToMono(audioBuffer) {
   return out;
 }
 
-// 3. Chroma extraction (for key detection)
 function computeChroma(samples, sr, frameSize = 4096, hopSize = 2048) {
   const chroma = new Float32Array(12);
   const numFrames = Math.floor((samples.length - frameSize) / hopSize) + 1;
@@ -88,7 +85,6 @@ function computeChroma(samples, sr, frameSize = 4096, hopSize = 2048) {
   return chroma;
 }
 
-// 4. Key detection (Krumhansl-Schmuckler)
 const MAJOR_PROFILE = [6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88];
 const MINOR_PROFILE = [6.33, 2.68, 3.52, 5.38, 2.60, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17];
 const NOTES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
@@ -123,17 +119,15 @@ function detectKey(samples, sr) {
   return bestKey;
 }
 
-// 5. Snap a raw BPM to the "DAW value"
-//    Produced music is virtually always whole-number BPM, so a raw
-//    value like 130.81 is almost certainly a track that's actually 130.
-//    If the raw value is farther than 1 BPM from any integer, we round
-//    normally (that case is genuinely ambiguous).
+
+
+
+
 function snapToDAWValue(raw) {
   const nearest = Math.round(raw);
   return Math.abs(raw - nearest) <= 1.0 ? nearest : Math.round(raw);
 }
 
-// 6. Main file handler
 async function handleFile(file) {
   const statusEl = document.getElementById('status');
   const resultsEl = document.getElementById('results');
@@ -145,25 +139,19 @@ async function handleFile(file) {
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
 
-    // Downmix to mono for both BPM and key detection
     const mono = downmixToMono(audioBuffer);
 
-    // ── BPM via pleco-xa ──
     statusEl.textContent = 'Detecting BPM…';
     await new Promise(r => setTimeout(r, 0));
 
-    // pleco-xa expects (Float32Array, sampleRate)
     const { tempo, beats } = beat_track(mono, audioBuffer.sampleRate);
 
-    // Debug log — remove once you're happy with the output
     console.log('pleco-xa raw tempo:', tempo);
 
-    // Show the raw decimal (1 dp) plus the DAW value in parens
     const bpmRaw = tempo.toFixed(1);
     const bpmDAW = snapToDAWValue(tempo);
 
-    // ── Key via our Krumhansl-Schmuckler implementation ──
-    //    Downsample to 11025 Hz for speed; chroma doesn't need HF detail
+
     statusEl.textContent = 'Detecting key…';
     await new Promise(r => setTimeout(r, 0));
 
@@ -180,7 +168,6 @@ async function handleFile(file) {
     const sr = rendered.sampleRate;
     const key = detectKey(samples, sr);
 
-    // ── Display ──
     statusEl.textContent = '';
     resultsEl.innerHTML = `
       <div>Estimated BPM: <b>${bpmRaw}</b> <span style="color:#888; font-size:0.75em; font-weight:600;">(${bpmDAW})</span></div>
@@ -192,13 +179,11 @@ async function handleFile(file) {
   }
 }
 
-// 7. Wire up DOM (exported so main.js can call it)
 export function initKeyBpmFinder() {
   const drop = document.getElementById('drop');
   const fileInput = document.getElementById('file');
   if (!drop || !fileInput) return;
 
-  // Guard against double-init if this runs more than once
   if (drop.dataset.bpmWired === '1') return;
   drop.dataset.bpmWired = '1';
 

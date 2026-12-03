@@ -1,11 +1,11 @@
-// src/guestbook.js
-// Guestbook entries, whisper rendering, notify form, live visitors.
+
+
 
 import {
     FIREBASE_DB_URL, isConfigured, getClientId, escapeHtml, timeAgo,
     GUESTBOOK_KEY, GUESTBOOK_COOLDOWN_KEY, GUESTBOOK_COOLDOWN_MS,
     showToast, prefersReducedMotion
-} from './shared.js';
+} from './shared.ts';
 
 function getMyGuestbookIds() {
     try {
@@ -203,7 +203,6 @@ export function initGuestbook() {
     setInterval(fetchGuestbookEntries, 30000);
 }
 
-// Notify strip (email subscribe)
 export function initNotifyForm() {
     const notifyForm = document.getElementById('notify-form');
     const notifyEmail = document.getElementById('notify-email');
@@ -236,7 +235,6 @@ export function initNotifyForm() {
     });
 }
 
-// Live visitor heartbeat
 export function initLiveVisitors() {
     const liveVisitorsCount = document.getElementById('live-visitors-count');
 
@@ -268,7 +266,6 @@ export function initLiveVisitors() {
     setInterval(fetchLiveVisitors, 20000);
 }
 
-// View counter
 export function initViewCounter() {
     const VIEWS_SESSION_KEY = 'sonnyvro_counted_this_session';
     const countEl = document.getElementById('site-views-count');
@@ -296,7 +293,6 @@ export function initViewCounter() {
     })();
 }
 
-// SoundCloud plays
 export async function initSoundcloudPlays() {
     const SC_WORKER_URL = 'https://soundcloudtotal.sonnyvromusic.workers.dev';
     const SC_BASELINE_PLAYS = 115283;

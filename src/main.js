@@ -8,14 +8,14 @@
 <meta name="theme-color" content="#1a0608" />
 <link rel="icon" type="image/png" href="logo.png" />
 
-<!-- Preconnect for critical third-party hosts -->
+
 <link rel="preconnect" href="https://cdn.discordapp.com" crossorigin />
 <link rel="preconnect" href="https://api.lanyard.rest" crossorigin />
 <link rel="preconnect" href="https://lrclib.net" crossorigin />
 <link rel="preconnect" href="https://stvlking-proxy.sonnyvromusic.workers.dev" crossorigin />
 <link rel="dns-prefetch" href="https://i.scdn.co" />
 
-<!-- Open Graph -->
+
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://sonnyvro.github.io/stvlking/" />
 <meta property="og:site_name" content="stvlking" />
@@ -26,13 +26,13 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="stvlking — dark trap & cinematic producer" />
 
-<!-- Twitter / X -->
+
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="stvlking" />
 <meta name="twitter:description" content="dark trap & cinematic producer since 2022." />
 <meta name="twitter:image" content="https://sonnyvro.github.io/stvlking/og.png" />
 
-<!-- Fonts: preload + stylesheet -->
+
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600&family=La+Belle+Aurore&family=Reenie+Beanie&family=Courier+Prime:wght@400;700&display=swap" />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600&family=La+Belle+Aurore&family=Reenie+Beanie&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
 <style>
@@ -76,9 +76,7 @@
   a { color: inherit; text-decoration: none; }
   ::selection { background: var(--accent); color: #1a0608; }
 
-  /* ═══════════════════════════════════════════════════════════════
-     BACKGROUND — BLOODSOAKED NOTEBOOK (FLAT, NO BOKEH)
-     ═══════════════════════════════════════════════════════════════ */
+  
   .bg {
     position: fixed;
     inset: 0;
@@ -86,7 +84,7 @@
     background: #1a0608;
   }
 
-  /* Flat, dark blood soak — no bokeh */
+  
   .bg-tint {
     position: fixed;
     inset: 0;
@@ -101,7 +99,7 @@
     mix-blend-mode: multiply;
   }
 
-  /* Removed the bokeh circles from stains */
+  
   .bg-stains {
     position: fixed;
     inset: 0;
@@ -114,7 +112,7 @@
     filter: blur(10px);
   }
 
-  /* The notebook lines — now barely visible under the blood */
+  
   .bg-lines {
     position: fixed;
     inset: 0;
@@ -130,7 +128,7 @@
     );
   }
 
-  /* Wavy red margin line — now a dark, soaked gash */
+  
   .bg-margin {
     position: fixed;
     top: 0;
@@ -145,7 +143,7 @@
     );
   }
 
-  /* Tiny dark flecks — like dried blood specks */
+  
   .bg-flecks {
     position: fixed;
     inset: 0;
@@ -163,7 +161,7 @@
       radial-gradient(circle at 5% 50%, rgba(130, 18, 18, 0.9) 0.5px, transparent 1.5px);
   }
 
-  /* Grain — heavily textured to look like wet, ruined paper */
+  
   .bg-grain {
     position: fixed;
     inset: 0;
@@ -183,7 +181,7 @@
     100% { transform: translate(1%, 1%); }
   }
 
-  /* CRT Scanlines — still present, adding to the decay */
+  
   .bg-scanlines {
     position: fixed;
     inset: 0;
@@ -200,7 +198,7 @@
     mix-blend-mode: multiply;
   }
 
-  /* Very heavy vignette — the edges are now almost black-red */
+  
   .bg-vignette {
     position: fixed;
     inset: 0;
@@ -214,9 +212,7 @@
     );
   }
 
-  /* ═══════════════════════════════════════════════════════════════
-     STAGE / LAYOUT
-     ═══════════════════════════════════════════════════════════════ */
+  
   .stage {
     position: relative;
     height: 100vh;
@@ -240,9 +236,7 @@
     margin-left: 6px;
   }
 
-  /* ═══════════════════════════════════════════════════════════════
-     WISPY FADE — TAB TRANSITION
-     ═══════════════════════════════════════════════════════════════ */
+  
   #wisp-overlay {
     position: fixed;
     inset: 0;
@@ -348,9 +342,7 @@
     100% { opacity: 0; transform: translate3d(var(--dx, 20px), -100vh, 0) scale(1.1); }
   }
 
-  /* ═══════════════════════════════════════════════════════════════
-     TABS — CARVED
-     ═══════════════════════════════════════════════════════════════ */
+  
   .tabs {
     display: flex;
     justify-content: center;
@@ -369,7 +361,7 @@
     font-size: 1.1rem;
     font-weight: 400;
     padding: 6px 2px;
-    /* Carved color */
+    
     color: #3a0808;
     border-radius: 0;
     cursor: pointer;
@@ -384,7 +376,7 @@
     min-width: 62px;
     height: 28px;
     transform: rotate(-1deg) !important;
-    /* Carving shadow */
+    
     text-shadow:
       0 1px 0 rgba(140, 20, 20, 0.3),
       0 -1px 1px rgba(0, 0, 0, 0.9);
@@ -412,7 +404,7 @@
   }
 
   .tab.active {
-    /* The active tab is slightly lighter, as if it's more freshly carved */
+    
     color: #5a0a0a;
     background: transparent;
     text-shadow:
@@ -440,9 +432,7 @@
     border-radius: 50% 50% 50% 50% / 20% 20% 80% 80%;
   }
 
-  /* ═══════════════════════════════════════════════════════════════
-     CARD / HEADER
-     ═══════════════════════════════════════════════════════════════ */
+  
   .card {
     position: relative;
     padding: 0;
@@ -605,7 +595,7 @@
     width: 100%;
   }
 
-  /* ── CARVED NAME ── */
+  
   .name {
     font-family: var(--font-frantic);
     font-size: 2.2rem;
@@ -682,9 +672,7 @@
   .status-line.dnd  .pulse { background: var(--dnd);  box-shadow: 0 0 6px var(--dnd); }
   .status-line.offline .pulse { background: var(--offline); box-shadow: none; }
 
-  /* ═══════════════════════════════════════════════════════════════
-     PAGES
-     ═══════════════════════════════════════════════════════════════ */
+  
   .page { display: none; width: 100%; }
   .page.active {
     display: flex;
@@ -707,9 +695,7 @@
     }
   }
 
-  /* ═══════════════════════════════════════════════════════════════
-     SPOTIFY / NOW PLAYING
-     ═══════════════════════════════════════════════════════════════ */
+  
   .lyrics-shell {
     width: 100%;
     position: relative;
@@ -788,9 +774,7 @@
     text-shadow: 0 1px 0 rgba(140, 20, 20, 0.3), 0 -1px 1px rgba(0, 0, 0, 0.9);
   }
 
-  /* ═══════════════════════════════════════════════════════════════
-     PROGRESS
-     ═══════════════════════════════════════════════════════════════ */
+  
   .progress {
     position: relative;
     width: min(100%, 420px);
@@ -832,9 +816,7 @@
     text-shadow: 0 1px 0 rgba(140, 20, 20, 0.3), 0 -1px 1px rgba(0, 0, 0, 0.9);
   }
 
-  /* ═══════════════════════════════════════════════════════════════
-     LYRICS — CARVED
-     ═══════════════════════════════════════════════════════════════ */
+  
   .lyrics {
     position: relative;
     width: 100%;
@@ -981,9 +963,7 @@
     text-shadow: 0 1px 0 rgba(140, 20, 20, 0.3), 0 -1px 1px rgba(0, 0, 0, 0.9);
   }
 
-  /* ═══════════════════════════════════════════════════════════════
-     BIO — CARVED
-     ═══════════════════════════════════════════════════════════════ */
+  
   .bio {
     font-family: var(--font-hand);
     font-size: 1.4rem;
@@ -1016,9 +996,7 @@
     text-shadow: 0 1px 0 rgba(140, 20, 20, 0.3), 0 -1px 2px rgba(0, 0, 0, 1);
   }
 
-  /* ═══════════════════════════════════════════════════════════════
-     LINKS — CARVED NOTEBOOK LIST
-     ═══════════════════════════════════════════════════════════════ */
+  
   .link {
     display: inline-flex;
     align-items: center;
@@ -1099,9 +1077,7 @@
     color: #5a0a0a;
   }
 
-  /* ═══════════════════════════════════════════════════════════════
-     MUSIC PAGE — CARVED NOTEBOOK SCRIBBLE
-     ═══════════════════════════════════════════════════════════════ */
+  
   .music-heading {
     text-align: left;
     padding: 2px 4px 8px;
@@ -1246,9 +1222,7 @@
     transform: translateX(2px) rotate(-1deg) translateY(-1px);
   }
 
-  /* ═══════════════════════════════════════════════════════════════
-     PAGE NUMBER — CARVED
-     ═══════════════════════════════════════════════════════════════ */
+  
   .page-number {
     position: fixed;
     bottom: 24px;
@@ -1263,9 +1237,7 @@
     pointer-events: none;
   }
 
-  /* ═══════════════════════════════════════════════════════════════
-     TRACK AMBIENT / GHOST MEMORY / SLEEP
-     ═══════════════════════════════════════════════════════════════ */
+  
   .track-ambient {
     position: fixed;
     inset: -14%;
@@ -1345,7 +1317,7 @@
     50% { filter: brightness(1.15); transform: scale(1.05) rotate(5deg); }
   }
 
-  /* Deep rest */
+  
   body.sleeping .bg { animation-duration: 72s; filter: blur(0px) saturate(0.8) brightness(0.95) contrast(1.0); }
   body.sleeping .bg-lines { opacity: 0.5; }
   body.sleeping .track-ambient { opacity: .05; animation-duration: 32s; }
@@ -1359,9 +1331,7 @@
   body.waking .bg, body.waking .track-ambient { transition: filter 1.8s var(--ease), opacity 1.8s var(--ease), transform 1.8s var(--ease); }
   body.waking .card, body.waking .lyrics-shell, body.waking .bio { transition: opacity 1.2s var(--ease); }
 
-  /* ═══════════════════════════════════════════════════════════════
-     HAUNTED ATMOSPHERE
-     ═══════════════════════════════════════════════════════════════ */
+  
   .bg { animation: background-breathe 34s ease-in-out infinite alternate; }
 
   @keyframes background-breathe {
@@ -1378,7 +1348,7 @@
     100% { opacity: 1; filter: blur(0); transform: translateY(0); }
   }
 
-  /* Ambient lyric marker */
+  
   .instrumental-note {
     position: absolute;
     inset: 0;
@@ -1435,9 +1405,7 @@
     50% { opacity: 1; transform: translateY(-1px) scale(1.05); }
   }
 
-  /* ═══════════════════════════════════════════════════════════════
-     CUSTOM WISP CURSOR
-     ═══════════════════════════════════════════════════════════════ */
+  
   body,
   a, .tab, .link, .stat-link, .track-item {
     cursor: none;
@@ -1571,9 +1539,7 @@
     }
   }
 
-  /* ═══════════════════════════════════════════════════════════════
-     COLD OPEN
-     ═══════════════════════════════════════════════════════════════ */
+  
   body.cold-open .bg,
   body.cold-open .bg-tint,
   body.cold-open .bg-lines,
@@ -1618,9 +1584,7 @@
     transition: opacity 1.6s var(--ease), transform 1.6s var(--ease), filter 1.6s var(--ease);
   }
 
-  /* ═══════════════════════════════════════════════════════════════
-     RESPONSIVE — mobile optimizations
-     ═══════════════════════════════════════════════════════════════ */
+  
   @media (max-width: 640px) {
     :root {
       --lyric-window: 5;
@@ -1672,10 +1636,7 @@
     }
   }
 
-  /* ================================================================
-     TRAUMACORE OVERRIDE
-     Dark ruled notebook / frantic handwritten margin / damaged paper
-     ================================================================ */
+  
   :root {
     --accent: #b21f2d;
     --accent-rgb: 178, 31, 45;
@@ -1693,7 +1654,7 @@
       #100607;
   }
 
-  /* Notebook paper, but warped and dirty instead of clean white paper. */
+  
   .bg {
     background:
       linear-gradient(90deg, transparent 0 49.7%, rgba(210, 61, 70, .045) 49.7% 50%, transparent 50%),
@@ -1790,7 +1751,7 @@
         rgba(3, 0, 1, .82) 100%);
   }
 
-  /* Handwritten "thought" scratches in the notebook background. */
+  
   .bg::before,
   .bg::after {
     content: "";
@@ -1820,7 +1781,7 @@
     opacity: .8;
   }
 
-  /* Brighter, readable text while keeping the distressed red/paper mood. */
+  
   .tab,
   .link,
   .music-subtitle,
@@ -1905,7 +1866,7 @@
     ) !important;
   }
 
-  /* Make the "scratched" notebook feel less symmetrical. */
+  
   .column::before,
   .column::after {
     content: "";
@@ -1931,9 +1892,7 @@
     box-shadow: -30px -9px 0 rgba(210,75,82,.11), 18px 6px 0 rgba(210,75,82,.08);
   }
 
-  /* ================================================================
-     VISIBLE CROSSHAIR
-     ================================================================ */
+  
   .trauma-crosshair {
     position: fixed;
     left: 0;
@@ -2018,9 +1977,7 @@
   }
 
 
-  /* ================================================================
-     NORMAL POINTER — no custom cursor / no crosshair
-     ================================================================ */
+  
   html, body,
   a, button, .tab, .link, .stat-link, .track-item {
     cursor: auto !important;
@@ -2042,10 +1999,7 @@
   }
 
 
-  /* ================================================================
-     JAPANESE HORROR / CYBERHORROR / Y2K HORROR
-     Minimal structure, dense atmosphere, corrupted 2000s web feeling.
-     ================================================================ */
+  
 
   :root {
     --accent: #d4142e !important;
@@ -2062,7 +2016,7 @@
     text-shadow: none !important;
   }
 
-  /* Black CRT screen with a faint red center glow. */
+  
   .bg {
     background:
       radial-gradient(ellipse at 50% 47%, rgba(92, 3, 14, .18) 0%, transparent 42%),
@@ -2078,7 +2032,7 @@
     mix-blend-mode: normal !important;
   }
 
-  /* Very thin CRT scanlines. */
+  
   .bg-lines {
     opacity: .30 !important;
     background-image:
@@ -2131,7 +2085,7 @@
       ) !important;
   }
 
-  /* Old-school Japanese web margin line. */
+  
   .bg-margin {
     left: 34px !important;
     width: 1px !important;
@@ -2140,7 +2094,7 @@
     clip-path: none !important;
   }
 
-  /* Japanese warning text / corrupted interface labels. */
+  
   .bg::before {
     content: "警告 // 触らないでください // ERROR 404" !important;
     position: fixed;
@@ -2167,7 +2121,7 @@
     text-shadow: none !important;
   }
 
-  /* Minimal central site, like an abandoned personal homepage. */
+  
   .column {
     max-width: 560px !important;
     gap: 18px !important;
@@ -2228,7 +2182,7 @@
     filter: none !important;
   }
 
-  /* Avatar: make it feel like a tiny corrupted profile image. */
+  
   .avatar-wrap {
     width: 82px !important;
     height: 82px !important;
@@ -2258,7 +2212,7 @@
     animation: none !important;
   }
 
-  /* Small red status mark. */
+  
   .status-badge {
     width: 10px !important;
     height: 10px !important;
@@ -2310,7 +2264,7 @@
     text-shadow: none !important;
   }
 
-  /* Main text: cold white with tiny red/cyan digital separation. */
+  
   .bio,
   .name,
   .music-title,
@@ -2343,7 +2297,7 @@
     color: #d4142e !important;
   }
 
-  /* Japanese horror microcopy around the profile. */
+  
   .card-head::before {
     content: "存在を確認できません";
     position: absolute;
@@ -2356,7 +2310,7 @@
     white-space: nowrap;
   }
 
-  /* Now-playing area: simple corrupted media-player aesthetic. */
+  
   .spotify {
     min-height: 42px !important;
     gap: 4px !important;
@@ -2403,7 +2357,7 @@
     box-shadow: none !important;
   }
 
-  /* Lyrics: much cleaner, colder, creepy. */
+  
   .lyrics {
     margin-top: 4px !important;
     -webkit-mask-image: linear-gradient(
@@ -2462,7 +2416,7 @@
     text-shadow: none !important;
   }
 
-  /* Links: make them look like old portal / system entries. */
+  
   .links-grid {
     border-top: 1px solid rgba(212,20,46,.28) !important;
     padding-top: 0 !important;
@@ -2501,7 +2455,7 @@
     color: #625b5e !important;
   }
 
-  /* Music page. */
+  
   .music-heading {
     border-bottom: 1px solid rgba(212,20,46,.24) !important;
     padding-bottom: 10px !important;
@@ -2566,7 +2520,7 @@
     font-size: .58rem !important;
   }
 
-  /* Small horror footer. */
+  
   .page-number {
     font-family: var(--font-typewriter) !important;
     font-size: .46rem !important;
@@ -2576,7 +2530,7 @@
     text-shadow: none !important;
   }
 
-  /* Keep atmosphere, but make it subtle rather than blurry. */
+  
   .track-ambient {
     opacity: .035 !important;
     filter: grayscale(1) contrast(1.3) brightness(.45) !important;
@@ -2589,7 +2543,7 @@
     filter: blur(3px) !important;
   }
 
-  /* Remove decorative notebook/carved animation from the old theme. */
+  
   .profile-alive .name,
   .profile-alive .avatar,
   .profile-alive .avatar-wrap::after,
@@ -2598,7 +2552,7 @@
     animation: none !important;
   }
 
-  /* A few tiny glitch marks, deliberately sparse. */
+  
   .column::before,
   .column::after {
     content: "";
@@ -2632,9 +2586,7 @@
   }
 
 
-  /* ================================================================
-     DISTURBING IMAGE COLLAGE — user-supplied reference images
-     ================================================================ */
+  
   .horror-collage {
     position: fixed;
     inset: 0;
@@ -2675,7 +2627,7 @@
     filter: grayscale(.8) contrast(1.25) brightness(.66) saturate(.48);
   }
 
-  /* Red/black hand-drawn marks over the faces and eyes. */
+  
   .scribble {
     position: absolute;
     inset: -4%;
@@ -2733,7 +2685,7 @@
     opacity: .72;
   }
 
-  /* Positions are deliberately asymmetrical, like images taped around a webpage. */
+  
   .left-top {
     width: 155px;
     height: 155px;
@@ -2805,7 +2757,7 @@
   .word-b { right: 10vw; top: 38vh; transform: rotate(8deg); }
   .word-c { left: 19vw; bottom: 8vh; transform: rotate(-3deg); }
 
-  /* Keep the actual webpage readable above the collage. */
+  
   .site,
   main,
   .page,
@@ -2817,7 +2769,7 @@
     z-index: 10;
   }
 
-  /* Slightly fade the collage while the user interacts with the central site. */
+  
   .horror-collage {
     opacity: .78;
   }
@@ -3268,7 +3220,7 @@ function onIdle(fn) {
 
 const PRESENCE_CACHE_KEY = 'stvlking-presence-cache';
 
-/* ── Parallax on column ─────────────────────────────────────── */
+
 (function initParallax() {
   if (!els.column) return;
 
@@ -3318,7 +3270,7 @@ const PRESENCE_CACHE_KEY = 'stvlking-presence-cache';
 document.documentElement.classList.add('profile-alive');
 document.body.classList.add('profile-alive');
 
-/* ── Custom wisp cursor ────────────────────────────────────── */
+
 (function initWispCursor() {
   if (window.matchMedia('(hover: none)').matches) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -4220,7 +4172,7 @@ window.addEventListener('resize', () => {
 });
 
 
-/* Traumacore crosshair: intentionally imperfect, slightly delayed, always visible on desktop. */
+
 (() => {
   const crosshair = document.getElementById('trauma-crosshair');
   if (!crosshair || window.matchMedia('(hover: none)').matches) return;
@@ -4255,7 +4207,7 @@ window.addEventListener('resize', () => {
 
 
 <script>
-  /* Explicitly disable any legacy custom-cursor state. */
+  
   document.documentElement.style.cursor = "auto";
   document.body.style.cursor = "auto";
   document.addEventListener("DOMContentLoaded", () => {

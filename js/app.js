@@ -1,5 +1,5 @@
 <script>
-    // 1. SMOOTH CONTINUOUS RAIN LOGIC
+
     const canvas = document.getElementById('rain-canvas');
     const ctx = canvas.getContext('2d');
     function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
@@ -18,7 +18,6 @@
     }
     animateRain();
 
-    // 2. AUDIO TERMINAL ENGINE
     const audioEngine = new Audio();
     const volumeSlider = document.getElementById('vol-slider');
     const nowPlayingText = document.getElementById('now-playing');
@@ -48,7 +47,6 @@
         });
     });
 
-    // 3. 3D CAMERA & TRANSITION LOGIC
     document.querySelectorAll('.nav-link').forEach(link => {
         link.addEventListener('click', function(e) {
             if (this.target === "_blank") return;
@@ -61,11 +59,9 @@
         });
     });
 
-    // DOOR & HOUSE TRANSITION
     const doorVideo = document.getElementById('door-video');
     const doorBtn = document.getElementById('door-btn');
-    
-    // Initial state for door video
+
     if(doorVideo) { doorVideo.pause(); doorVideo.currentTime = 0; }
 
     document.querySelector('.home-btn').addEventListener('click', function() {

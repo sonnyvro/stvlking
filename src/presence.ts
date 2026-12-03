@@ -1,8 +1,8 @@
-// src/presence.js
-// Discord presence via lanyard, lyrics via lrclib, fullscreen lyrics,
-// dynamic accent from album art.
 
-import { DISCORD_USER_ID, escapeHtml, prefersReducedMotion } from './shared.js';
+
+
+
+import { DISCORD_USER_ID, escapeHtml, prefersReducedMotion } from './shared.ts';
 
 let currentTrackId = null;
 let parsedLyrics = [];
@@ -650,7 +650,7 @@ export function initPresence() {
                 await navigator.clipboard.writeText(text);
                 discordCopyBtn.style.color = 'var(--online)';
                 discordCopyBtn.style.borderColor = 'rgba(35, 165, 90, 0.5)';
-                const { showToast } = await import('./shared.js');
+                const { showToast } = await import('./shared.ts');
                 showToast('Discord username copied');
                 setTimeout(() => {
                     discordCopyBtn.style.color = '';

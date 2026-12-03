@@ -1,5 +1,5 @@
-// shared.js
-// Utilities used by every other module.
+
+
 
 function escapeHtml(str) {
     const div = document.createElement('div');
