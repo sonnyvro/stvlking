@@ -1077,6 +1077,13 @@ body {
   }
 }
 
+.archive-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
 .archive-intro {
   max-width: 34rem;
   margin-top: 0.8rem;
@@ -1086,34 +1093,98 @@ body {
   line-height: 1.6;
 }
 
+.archive-count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  padding-bottom: 0.15rem;
+  color: var(--dust);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.archive-count-number {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
 .archive-list {
-  border-top: 1px solid var(--hair);
+  display: grid;
+  gap: 0.55rem;
 }
 
 .archive-entry {
   display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr) minmax(220px, 30%);
+  grid-template-columns: 2.5rem minmax(0, 1fr) minmax(240px, 34%);
   align-items: center;
   gap: 1.25rem;
-  padding: 1.25rem 0;
-  border-bottom: 1px solid var(--hair);
+  min-width: 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(238, 233, 228, 0.09);
+  background: linear-gradient(110deg, rgba(238, 233, 228, 0.035), rgba(238, 233, 228, 0.012));
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.archive-entry:hover,
+.archive-entry:focus-within {
+  border-color: rgba(198, 165, 178, 0.3);
+  background: linear-gradient(110deg, rgba(198, 165, 178, 0.075), rgba(238, 233, 228, 0.018));
+}
+
+.archive-entry.is-playing {
+  border-color: rgba(198, 165, 178, 0.42);
+  background: linear-gradient(110deg, rgba(198, 165, 178, 0.09), rgba(238, 233, 228, 0.02));
 }
 
 .archive-index {
-  align-self: start;
-  padding-top: 0.15rem;
+  align-self: center;
   color: var(--dust);
   font-family: var(--font-ui);
   font-size: 0.7rem;
   font-variant-numeric: tabular-nums;
 }
 
+.archive-copy {
+  min-width: 0;
+}
+
 .archive-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
   color: var(--ash);
   font-family: var(--font-ui);
   font-size: 0.62rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+.archive-now-playing {
+  display: none;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--accent);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+}
+
+.archive-now-playing::before {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  content: '';
+}
+
+.archive-entry.is-playing .archive-now-playing {
+  display: inline-flex;
 }
 
 .archive-title {
@@ -1123,22 +1194,222 @@ body {
   font-weight: 400;
   letter-spacing: -0.02em;
   line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
-.archive-note {
-  margin-top: 0.35rem;
+.archive-player {
+  display: grid;
+  grid-template-columns: 2.65rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.archive-play {
+  display: grid;
+  width: 2.65rem;
+  height: 2.65rem;
+  place-items: center;
+  border: 1px solid rgba(238, 233, 228, 0.2);
+  border-radius: 50%;
+  background: rgba(238, 233, 228, 0.035);
+  color: var(--bone);
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.archive-play:hover,
+.archive-entry.is-playing .archive-play {
+  border-color: var(--accent);
+  background: rgba(198, 165, 178, 0.12);
+  color: var(--accent);
+}
+
+.archive-play:hover {
+  transform: scale(1.05);
+}
+
+.archive-play:focus-visible,
+.archive-seek:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.archive-play:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.archive-icon {
+  display: block;
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: currentColor;
+}
+
+.archive-icon-pause {
+  display: none;
+}
+
+.archive-entry.is-playing .archive-icon-play {
+  display: none;
+}
+
+.archive-entry.is-playing .archive-icon-pause {
+  display: block;
+}
+
+.archive-timeline {
+  min-width: 0;
+}
+
+.archive-times {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
   color: var(--dust);
-  font-family: var(--font-ui);
-  font-size: 0.76rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
 }
 
-.archive-audio {
+.archive-entry.is-playing .archive-time-current {
+  color: var(--bone);
+}
+
+.archive-seek {
   display: block;
   width: 100%;
-  max-width: 100%;
-  height: 40px;
-  color-scheme: dark;
-  accent-color: #d0d0d0;
+  height: 0.25rem;
+  margin: 0;
+  appearance: none;
+  border: 0;
+  border-radius: 99px;
+  background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--progress, 0%), rgba(238, 233, 228, 0.16) var(--progress, 0%), rgba(238, 233, 228, 0.16) 100%);
+  cursor: pointer;
+}
+
+.archive-seek:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.archive-seek::-webkit-slider-thumb {
+  width: 0.55rem;
+  height: 0.55rem;
+  appearance: none;
+  border: 1px solid var(--void);
+  border-radius: 50%;
+  background: var(--bone);
+  box-shadow: 0 0 0 2px rgba(238, 233, 228, 0.15);
+}
+
+.archive-seek::-moz-range-thumb {
+  width: 0.45rem;
+  height: 0.45rem;
+  border: 1px solid var(--void);
+  border-radius: 50%;
+  background: var(--bone);
+  box-shadow: 0 0 0 2px rgba(238, 233, 228, 0.15);
+}
+
+.archive-volume-control {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.archive-volume-toggle {
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--dust);
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.archive-volume-toggle:hover,
+.archive-entry:not(.is-muted) .archive-volume-toggle {
+  color: var(--ash);
+}
+
+.archive-volume-toggle:focus-visible,
+.archive-volume-slider:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.archive-volume-toggle:disabled,
+.archive-volume-slider:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.archive-volume-icon {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+.archive-volume-waves,
+.archive-volume-mute-mark {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.archive-volume-mute-mark {
+  display: none;
+}
+
+.archive-entry.is-muted .archive-volume-waves {
+  display: none;
+}
+
+.archive-entry.is-muted .archive-volume-mute-mark {
+  display: block;
+}
+
+.archive-volume-slider {
+  display: block;
+  width: 3.75rem;
+  height: 0.25rem;
+  margin: 0;
+  appearance: none;
+  border: 0;
+  border-radius: 99px;
+  background: linear-gradient(to right, var(--accent) 0%, var(--accent) var(--volume-level, 100%), rgba(238, 233, 228, 0.16) var(--volume-level, 100%), rgba(238, 233, 228, 0.16) 100%);
+  cursor: pointer;
+}
+
+.archive-volume-slider::-webkit-slider-thumb {
+  width: 0.5rem;
+  height: 0.5rem;
+  appearance: none;
+  border: 1px solid var(--void);
+  border-radius: 50%;
+  background: var(--bone);
+}
+
+.archive-volume-slider::-moz-range-thumb {
+  width: 0.4rem;
+  height: 0.4rem;
+  border: 1px solid var(--void);
+  border-radius: 50%;
+  background: var(--bone);
+}
+
+.archive-source {
+  display: none;
 }
 
 .youtube-section {
@@ -1322,11 +1593,24 @@ body {
 @media (max-width: 640px) {
   .archive-entry {
     grid-template-columns: 1.6rem minmax(0, 1fr);
-    gap: 0.7rem 0.85rem;
-    padding: 1rem 0;
+    gap: 0.8rem 0.85rem;
+    padding: 0.9rem;
   }
 
-  .archive-audio {
+  .archive-heading {
+    align-items: flex-end;
+  }
+
+  .archive-count {
+    gap: 0.4rem;
+    font-size: 0.52rem;
+  }
+
+  .archive-count-number {
+    font-size: 1.6rem;
+  }
+
+  .archive-player {
     grid-column: 2;
   }
 
@@ -1693,9 +1977,15 @@ body {
 
     
     <section class="page" data-page="archive">
-      <div class="music-heading">
-        <div class="music-title">archive<span class="dot">.</span></div>
-        <p class="archive-intro">Beats, snippets, and works in progress.</p>
+      <div class="music-heading archive-heading">
+        <div>
+          <div class="music-title">archive<span class="dot">.</span></div>
+          <p class="archive-intro">Unreleased beats, demos, and works in progress.</p>
+        </div>
+        <div class="archive-count" aria-label="10 tracks in the archive">
+          <span class="archive-count-number" id="archive-track-count">10</span>
+          <span>tracks<br>in the archive</span>
+        </div>
       </div>
       <div class="archive-list" id="archive-list" aria-label="Beats and music snippets"></div>
     </section>
@@ -1830,40 +2120,180 @@ const YOUTUBE_VIDEOS = [
 ];
 
 const ARCHIVE_POSTS = [
-  { title: 'newidkwhattocallit', type: 'beat', year: '2026', note: 'Dark · trap · ambient', audio: 'newidkwhattocallit.mp3' },
-  { title: 'pushingdawhip', type: 'beat', year: '2026', note: 'Trap · gritty · dark', audio: 'pushingdawhip.mp3' },
-  { title: 'arson', type: 'beat', year: '2026', note: 'Cinematic · dark · ambient', audio: 'arson.mp3' },
-  { title: 'haunt', type: 'beat', year: '2026', note: 'Dark · ambient', audio: 'haunt.mp3' },
-  { title: 'in this life, and the next', type: 'beat', year: '2026', note: 'Cinematic · ambient', audio: 'inthislifeandthenext.mp3' },
-  { title: 'killing floor', type: 'beat', year: '2026', note: 'Trap · dark · gritty', audio: 'killingfloor.mp3' },
-  { title: 'pentagram', type: 'beat', year: '2026', note: 'Dark · trap', audio: 'pentagram.mp3' },
-  { title: 'red dot', type: 'beat', year: '2026', note: 'Trap · gritty', audio: 'reddot.mp3' },
-  { title: 'rip', type: 'beat', year: '2026', note: 'Cinematic · dark', audio: 'rip.mp3' },
-  { title: 'widow', type: 'beat', year: '2026', note: 'Dark · ambient', audio: 'widow.mp3' },
+  { title: 'newidkwhattocallit', type: 'beat', year: '2026', audio: 'newidkwhattocallit.mp3' },
+  { title: 'pushingdawhip', type: 'beat', year: '2026', audio: 'pushingdawhip.mp3' },
+  { title: 'arson', type: 'beat', year: '2026', audio: 'arson.mp3' },
+  { title: 'haunt', type: 'beat', year: '2026', audio: 'haunt.mp3' },
+  { title: 'in this life, and the next', type: 'beat', year: '2026', audio: 'inthislifeandthenext.mp3' },
+  { title: 'killing floor', type: 'beat', year: '2026', audio: 'killingfloor.mp3' },
+  { title: 'pentagram', type: 'beat', year: '2026', audio: 'pentagram.mp3' },
+  { title: 'red dot', type: 'beat', year: '2026', audio: 'reddot.mp3' },
+  { title: 'rip', type: 'beat', year: '2026', audio: 'rip.mp3' },
+  { title: 'widow', type: 'beat', year: '2026', audio: 'widow.mp3' },
 ];
 
 function renderArchive() {
   const archiveList = document.getElementById('archive-list');
   if (!archiveList) return;
 
+  const trackCount = document.getElementById('archive-track-count');
+  if (trackCount) {
+    trackCount.textContent = String(ARCHIVE_POSTS.length).padStart(2, '0');
+    trackCount.parentElement.setAttribute('aria-label', `${ARCHIVE_POSTS.length} tracks in the archive`);
+  }
+
   archiveList.innerHTML = ARCHIVE_POSTS.map((post, index) => `
     <article class="archive-entry">
       <span class="archive-index">${String(index + 1).padStart(2, '0')}</span>
       <div class="archive-copy">
-        <div class="archive-meta">${post.type} · ${post.year}</div>
+        <div class="archive-meta">
+          <span>${post.type} · ${post.year}</span>
+          <span class="archive-now-playing">Now playing</span>
+        </div>
         <h2 class="archive-title">${post.title}</h2>
-        <p class="archive-note">${post.note}</p>
       </div>
-      <audio class="archive-audio" controls preload="none" src="${post.audio}" aria-label="Play ${post.title}"></audio>
+      <div class="archive-player">
+        <button class="archive-play" type="button" aria-label="Play ${post.title}" aria-pressed="false">
+          <svg class="archive-icon archive-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+          <svg class="archive-icon archive-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM14 5h4v14h-4z"></path></svg>
+        </button>
+        <div class="archive-timeline">
+          <div class="archive-times">
+            <span class="archive-time-current">00:00</span>
+            <span class="archive-time-duration">--:--</span>
+          </div>
+          <input class="archive-seek" type="range" min="0" max="1000" value="0" style="--progress: 0%" aria-label="Seek ${post.title}" disabled>
+        </div>
+        <div class="archive-volume-control">
+          <button class="archive-volume-toggle" type="button" aria-label="Mute ${post.title}" title="Mute">
+            <svg class="archive-volume-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9v6h4l5 4V5L7 9H3z"></path>
+              <path class="archive-volume-waves" d="M16 9a5 5 0 0 1 0 6m2.5-8.5a8.5 8.5 0 0 1 0 11"></path>
+              <path class="archive-volume-mute-mark" d="m16 9 5 6m0-6-5 6"></path>
+            </svg>
+          </button>
+          <input class="archive-volume-slider" type="range" min="0" max="100" value="100" style="--volume-level: 100%" aria-label="Volume for ${post.title}" aria-valuetext="100%">
+        </div>
+        <audio class="archive-source" controlslist="nodownload" preload="none" src="${post.audio}" aria-label="${post.title}" aria-hidden="true"></audio>
+      </div>
     </article>
   `).join('');
 
-  archiveList.querySelectorAll('audio').forEach(activeAudio => {
-    activeAudio.addEventListener('play', () => {
-      archiveList.querySelectorAll('audio').forEach(audio => {
-        if (audio !== activeAudio) audio.pause();
-      });
+  const formatTime = seconds => {
+    if (!Number.isFinite(seconds) || seconds < 0) return '--:--';
+    const minutes = Math.floor(seconds / 60);
+    const remainder = Math.floor(seconds % 60);
+    return `${String(minutes).padStart(2, '0')}:${String(remainder).padStart(2, '0')}`;
+  };
+
+  archiveList.querySelectorAll('.archive-entry').forEach(entry => {
+    const audio = entry.querySelector('.archive-source');
+    const playButton = entry.querySelector('.archive-play');
+    const seek = entry.querySelector('.archive-seek');
+    const volumeToggle = entry.querySelector('.archive-volume-toggle');
+    const volumeSlider = entry.querySelector('.archive-volume-slider');
+    const currentTime = entry.querySelector('.archive-time-current');
+    const duration = entry.querySelector('.archive-time-duration');
+    if (!audio || !playButton || !seek || !volumeToggle || !volumeSlider || !currentTime || !duration) return;
+    let lastAudibleVolume = audio.volume || 1;
+
+    const updateProgress = () => {
+      const progress = Number.isFinite(audio.duration) && audio.duration > 0
+        ? audio.currentTime / audio.duration
+        : 0;
+      seek.value = String(Math.round(progress * 1000));
+      seek.style.setProperty('--progress', `${progress * 100}%`);
+      currentTime.textContent = formatTime(audio.currentTime);
+    };
+
+    const updatePlaybackState = () => {
+      const isPlaying = !audio.paused && !audio.ended;
+      entry.classList.toggle('is-playing', isPlaying);
+      playButton.setAttribute('aria-label', `${isPlaying ? 'Pause' : 'Play'} ${audio.getAttribute('aria-label') || 'track'}`);
+      playButton.setAttribute('aria-pressed', String(isPlaying));
+    };
+
+    const updateVolumeControl = () => {
+      const volume = audio.muted ? 0 : audio.volume;
+      const percentage = Math.round(volume * 100);
+      const isMuted = percentage === 0;
+      volumeSlider.value = String(percentage);
+      volumeSlider.style.setProperty('--volume-level', `${percentage}%`);
+      volumeSlider.setAttribute('aria-valuetext', `${percentage}%`);
+      entry.classList.toggle('is-muted', isMuted);
+      volumeToggle.setAttribute('aria-label', `${isMuted ? 'Unmute' : 'Mute'} ${audio.getAttribute('aria-label') || 'track'}`);
+      volumeToggle.title = isMuted ? 'Unmute' : 'Mute';
+    };
+
+    playButton.addEventListener('click', () => {
+      if (audio.paused) {
+        const playRequest = audio.play();
+        if (playRequest && typeof playRequest.catch === 'function') {
+          playRequest.catch(() => {
+            playButton.disabled = true;
+            playButton.setAttribute('aria-label', `Audio unavailable for ${audio.getAttribute('aria-label') || 'track'}`);
+            duration.textContent = 'unavailable';
+            volumeToggle.disabled = true;
+            volumeSlider.disabled = true;
+          });
+        }
+      } else {
+        audio.pause();
+      }
     });
+
+    volumeSlider.addEventListener('input', () => {
+      const volume = Number(volumeSlider.value) / 100;
+      if (volume > 0) lastAudibleVolume = volume;
+      audio.volume = volume;
+      audio.muted = volume === 0;
+      updateVolumeControl();
+    });
+
+    volumeToggle.addEventListener('click', () => {
+      if (audio.muted || audio.volume === 0) {
+        audio.muted = false;
+        audio.volume = lastAudibleVolume;
+      } else {
+        lastAudibleVolume = audio.volume;
+        audio.muted = true;
+      }
+      updateVolumeControl();
+    });
+
+    seek.addEventListener('input', () => {
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        audio.currentTime = (Number(seek.value) / 1000) * audio.duration;
+        updateProgress();
+      }
+    });
+
+    audio.addEventListener('loadedmetadata', () => {
+      duration.textContent = formatTime(audio.duration);
+      seek.disabled = false;
+      updateProgress();
+    });
+    audio.addEventListener('timeupdate', updateProgress);
+    audio.addEventListener('volumechange', updateVolumeControl);
+    audio.addEventListener('play', () => {
+      archiveList.querySelectorAll('.archive-source').forEach(otherAudio => {
+        if (otherAudio !== audio) otherAudio.pause();
+      });
+      updatePlaybackState();
+    });
+    audio.addEventListener('pause', updatePlaybackState);
+    audio.addEventListener('ended', () => {
+      updatePlaybackState();
+      updateProgress();
+    });
+    audio.addEventListener('error', () => {
+      playButton.disabled = true;
+      playButton.setAttribute('aria-label', `Audio unavailable for ${audio.getAttribute('aria-label') || 'track'}`);
+      duration.textContent = 'unavailable';
+      volumeToggle.disabled = true;
+      volumeSlider.disabled = true;
+    });
+    updateVolumeControl();
   });
 }
 
@@ -3157,7 +3587,7 @@ function toggleBeatAnimation(isPlaying) {
           if (els.trackTitle) els.trackTitle.style.transform = '';
         }, 150);
       }
-    }, 800); // 75 BPM-ish
+    }, 800);
   } else {
     els.trackTitle.classList.remove('playing');
     els.trackTitle.style.transform = '';
